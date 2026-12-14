@@ -1,0 +1,20 @@
+spring: # Основные настройки Spring Boot.
+  application: # Настройки имени приложения.
+    name: spring-demo # Имя приложения, которое появится в метаданных и метриках.
+
+management: # Настройки Spring Boot Actuator.
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true # Публикует buckets для расчёта p95 в PromQL.
+  endpoints: # Настраивает доступные служебные endpoints.
+    web: # Настройки endpoints, доступных по HTTP.
+      exposure: # Определяет, какие endpoints опубликованы.
+        include: health,info,prometheus # Публикует проверку состояния, сведения о приложении и метрики.
+  endpoint: # Настройки отдельных endpoints.
+    health: # Настройки endpoint проверки состояния.
+      show-details: never # Не показывает подробности health-проверки.
+info: # Данные для endpoint /actuator/info.
+  app: # Пользовательские сведения о приложении.
+    name: ${spring.application.name} # Подставляет имя из spring.application.name.
+    description: Sentiment analysis API for Kubernetes project # Кратко описывает назначение приложения.
